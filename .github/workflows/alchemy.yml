@@ -1,14 +1,8 @@
-# Deploys with Alchemy (alchemy.run.ts) through the shared workflow of samebase/samebase. A push to
-# main deploys the stage `prod`. A pull request from this repository deploys the stage
-# `pr-<number>` and keeps one comment with its stacks; closing the pull request destroys that stage.
-# The state of every stage is in the `alchemy-state-store` project of the Convex team. The one
-# secret, the team token CONVEX_ACCESS_TOKEN, mints the deploy keys. Without it a run changes nothing.
 name: Alchemy
 on:
   push: { branches: [main] }
   pull_request: { types: [opened, synchronize, reopened, closed] }
-  # Run once on main with adopt to take over a project with the name of the repository that
-  # exists already.
+  # adopt takes over a Convex project that exists with the name of the repository.
   workflow_dispatch: { inputs: { adopt: { type: boolean, default: false } } }
 permissions: { contents: read }
 jobs:
@@ -19,5 +13,6 @@ jobs:
       adopt: ${{ inputs.adopt == true }}
       node-version: "26"
     secrets:
+      # Without this secret, a run deploys nothing.
       ALCHEMY_ENV: |
         CONVEX_ACCESS_TOKEN=${{ secrets.CONVEX_ACCESS_TOKEN }}
