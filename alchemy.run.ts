@@ -16,6 +16,7 @@
 // selects.
 import { execFileSync } from "node:child_process";
 import * as Convex from "@samebase/alchemy-convex";
+import { withRunRecord } from "@samebase/alchemy-kit/run-record";
 import * as Alchemy from "alchemy";
 import { adopt } from "alchemy/AdoptPolicy";
 import * as RemovalPolicy from "alchemy/RemovalPolicy";
@@ -36,7 +37,7 @@ const projectName = repository.slice(repository.indexOf("/") + 1);
 
 export default Alchemy.Stack(
   repository,
-  { providers: Convex.providers(), state: Convex.withRunRecord(Convex.state()) },
+  { providers: Convex.providers(), state: withRunRecord(Convex.state()) },
   Effect.gen(function* () {
     const { stage } = yield* Alchemy.Stack;
     const source = {
