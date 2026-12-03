@@ -44,3 +44,9 @@ peerDependencyRules:
 minimumReleaseAgeExclude:
   # Our own releases, which this repository may install as soon as they are published.
   - "@samebase/*"
+  # Alchemy 2.0.0-beta.88 (published 2026-12-03 01:45 to 01:54 UTC) and the distilled 1.0.0-rc.23
+  # clients it needs (2026-12-03 00:35 to 00:44 UTC). Remove after 2026-12-04 01:54 UTC.
+  - "@alchemy.run/node-utils@2.0.0-beta.88"
+  - "@distilled.cloud/convex@1.0.0-rc.23"
+  - "@distilled.cloud/core@1.0.0-rc.23"
+  - alchemy@2.0.0-beta.88
